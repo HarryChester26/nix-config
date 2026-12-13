@@ -14,6 +14,10 @@
       "wezterm/commands.lua".source = ../commands.lua;
     };
 
+  imports = [
+    ./modules/firefox.nix
+  ];
+
   programs = {
 
     wezterm = {

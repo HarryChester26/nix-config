@@ -28,6 +28,7 @@ config.window_padding = {
 	bottom = 0,
 }
 config.cursor_blink_rate = 0
+config.enable_scroll_bar = false
 if has_constants and type(constants) == "table" and constants.bg_image then
 	config.window_background_image = constants.bg_image
 end

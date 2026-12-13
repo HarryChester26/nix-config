@@ -61,6 +61,7 @@
             ];
           }
           spicetify-nix.darwinModules.spicetify
+
         ];
       };
 
