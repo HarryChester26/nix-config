@@ -1,38 +1,56 @@
 {
   description = "HiepBui's MacBook, managed with nix-darwin and Home Manager";
 
-  # Inputs: the other flakes this one depends on. Exact versions are pinned in
-  # flake.lock; `nix flake update` moves them forward.
-  # `follows` makes an input reuse our nixpkgs instead of bringing its own.
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nix-darwin.url = "github:nix-darwin/nix-darwin/master";
+    nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
+    nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
 
-    nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
+    # home-manager, used for managing user configuration
     home-manager = {
       url = "github:nix-community/home-manager";
+      # The `follows` keyword in inputs is used for inheritance.
+      # Here, `inputs.nixpkgs` of home-manager is kept consistent with
+      # the `inputs.nixpkgs` of the current flake,
+      # to avoid problems caused by different versions of nixpkgs.
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
   };
 
-  # Outputs: what this flake builds.
-  # Apply with: sudo darwin-rebuild switch --flake .#hb
   outputs =
-    inputs:
-    let
-      username = "hiepbui";
-    in
+    inputs@{
+      self,
+      nix-darwin,
+      nix-homebrew,
+      home-manager,
+      ...
+    }:
     {
-      darwinConfigurations.hb = inputs.nix-darwin.lib.darwinSystem {
-        # specialArgs are extra arguments every module can ask for,
-        # e.g. `{ pkgs, username, ... }:`.
-        specialArgs = { inherit inputs username; };
-        modules = [ ./hosts/macbook ];
+      # macOS: sudo darwin-rebuild switch --flake .#hb
+      darwinConfigurations.hb = nix-darwin.lib.darwinSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/macbook.nix
+          { system.configurationRevision = self.rev or self.dirtyRev or null; }
+          nix-homebrew.darwinModules.nix-homebrew
+          {
+            nix-homebrew = {
+              enable = true;
+              user = "hiepbui";
+              autoMigrate = true;
+            };
+          }
+          home-manager.darwinModules.home-manager
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.users.hiepbui.imports = [
+              ./home/common.nix
+              ./home/darwin.nix
+            ];
+          }
+        ];
       };
     };
 }
