@@ -1,0 +1,1 @@
+/Users/hiepbui/nix/omniwm-settings.luau
