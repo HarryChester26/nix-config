@@ -8,6 +8,7 @@
     };
 
     NSGlobalDomain = {
+      _HIHideMenuBar = true;
       AppleICUForce24HourTime = true;
       AppleInterfaceStyle = "Dark";
       KeyRepeat = 2;
