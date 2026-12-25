@@ -12,6 +12,5 @@
     ./packages.nix
     ./python.nix
     ./security.nix
-    ./spicetify.nix
   ];
 }

@@ -31,7 +31,7 @@ Flakes only see files tracked by git: a newly created file must be `git add`ed b
 ## Architecture
 
 - `flake.nix` — inputs, and `darwinConfigurations.hb`. The username is defined once here.
-- `hosts/macbook/` — facts about this machine (platform, user, state version) and the spicetify on/off switch. Imports `modules/darwin`.
+- `hosts/macbook/` — facts about this machine (platform, user, state version). Imports `modules/darwin`.
 - `modules/darwin/` — system-level nix-darwin modules, one concern per file. `home-manager.nix` connects Home Manager and loads `modules/home`.
 - `modules/home/` — user-level Home Manager modules, one program per file. A program with its own config files gets a folder with those files beside its `default.nix`.
 
@@ -40,12 +40,8 @@ Each folder's `default.nix` lists its modules in `imports`; add new modules ther
 Patterns to preserve:
 
 - `inputs` and `username` are available to every module, via `specialArgs` (nix-darwin) and `extraSpecialArgs` (Home Manager). Don't hard-code the username.
-- A module that needs a third-party flake imports that flake's module itself (see `spicetify.nix`, `homebrew.nix`).
+- A module that needs a third-party flake imports that flake's module itself (see `homebrew.nix`).
 - Optional files are guarded with `builtins.pathExists` (`constants.lua`/`commands.lua` in `modules/home/wezterm`, `settings.luau` in `modules/home/omniwm`) so the config still evaluates when they are absent.
 - `modules/home/omniwm/settings.luau` is linked with `mkOutOfStoreSymlink`, so OmniWM's Settings window writes straight into this repo. The link uses the absolute path `~/nix`.
 - New inputs should make their nixpkgs `follow` the root `nixpkgs` (unstable).
 - Homebrew `onActivation.cleanup = "none"` deliberately leaves unmanaged brew apps alone.
-
-## Known issue: Spotify download
-
-Spicetify patches Spotify at build time, and nixpkgs fetches the Spotify DMG from web.archive.org, which sometimes returns HTTP 429. This fails the whole system build. Retry later, or set `programs.spicetify.enable = false` in `hosts/macbook/default.nix` in the meantime.

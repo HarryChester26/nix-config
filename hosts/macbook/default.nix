@@ -8,10 +8,6 @@
 
   users.users.${username}.home = "/Users/${username}";
 
-  # Spotify with a theme and extensions (see modules/darwin/spicetify.nix).
-  # Set to false if the Spotify download fails and blocks a rebuild.
-  programs.spicetify.enable = true;
-
   system = {
     # The user that Homebrew and the per-user macOS defaults apply to.
     primaryUser = username;

@@ -18,11 +18,6 @@
     };
 
     nix-homebrew.url = "github:zhaofengli-wip/nix-homebrew";
-
-    spicetify-nix = {
-      url = "github:Gerg-L/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   # Outputs: what this flake builds.

@@ -50,12 +50,6 @@ local settings: OmniWMSettings = {
             minWidth = 500,
         },
         {
-            bundleId = "com.spotify.client",
-            id = "2DE9390B-0DB4-4D0C-9ABA-06F76F1D4EA9",
-            minHeight = 600,
-            minWidth = 800,
-        },
-        {
             bundleId = "com.hnc.Discord",
             id = "AF752D95-8497-4844-BE20-4C93E73BAEF2",
             minHeight = 500,
